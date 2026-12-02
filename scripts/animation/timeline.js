@@ -2532,7 +2532,9 @@ function runPuntAnimation(cfg, onComplete){
 // Construite sur la MÊME discipline : une seule horloge rAF, le ballon
 // suit le holder/kicker pendant la préparation puis vole en arc interpolé,
 // skip et annulation partagent le même contrôleur (token/_raf/_finished).
-const KICK_TIMELINE = { snap: 0.15, kick: 0.30, whistle: 1.0 };
+// snap → ballon au kicker (snap..receivedSnap), le kicker avance et tape (kick),
+// vol vers les poteaux jusqu'à l'atterrissage (land), puis le ballon reste au sol avant le sifflet.
+const KICK_TIMELINE = { snap: 0.10, receivedSnap: 0.26, kick: 0.42, land: 0.90, whistle: 1.0 };
 function runKickPlayAnimation(cfg, onComplete){
   const ctrl = PlayAnimationController;
   ctrl._token++;
@@ -2564,14 +2566,40 @@ function runKickPlayAnimation(cfg, onComplete){
   renderBall();
   field.classList.add('ball-in-play');
 
-  let targetX = cfg.type === 'fieldGoal' ? (offenseDir === 1 ? 110 : -10) : cfg.newPos;
-  let missDeviation = 0;
-  if(cfg.type === 'fieldGoal' && !cfg.made){
-    missDeviation = (Math.random() < 0.5 ? -1 : 1) * (9 + Math.random()*9);
-  }
-
+  const isFieldGoal = cfg.type === 'fieldGoal';
+  const postX = offenseDir === 1 ? 110 : -10;
+  const point = (time, x, y) => ({t:time, x, y});
   const kf = KICK_TIMELINE;
-  const baseMs = cfg.type === 'fieldGoal' ? 1500 : 1750;
+  const actors = ['offense', 'defense'].flatMap(team => formationDots[team].map(dot => ({
+    team, role:dot.role, element:dot.el, x:dot.formX, y:dot.y
+  })));
+  actors.forEach(actor => {
+    const {x, y} = actor;
+    if(actor.team === 'offense'){
+      const step = actor.role === 'K' ? 3 : actor.role === 'OL' ? 0.5 : 0;
+      const startMove = actor.role === 'K' ? kf.receivedSnap : kf.snap;
+      const endMove = actor.role === 'K' ? kf.kick : kf.snap + 0.1;
+      actor.path = [point(0, x, y), point(startMove, x, y), point(endMove, x + offenseDir*step, y), point(1, x + offenseDir*step, y)];
+    } else {
+      const rush = actor.role === 'DL' || actor.role === 'LB' ? 1.8 : 0.8;
+      actor.path = [point(0, x, y), point(kf.snap, x, y), point(kf.kick, x - offenseDir*rush, y), point(1, x - offenseDir*rush, y)];
+    }
+  });
+  const kicker = actors.find(actor => actor.team === 'offense' && actor.role === 'K');
+
+  // Trajectoire du ballon : le tir se termine toujours au sol (entre les poteaux,
+  // à côté ou trop court) avant la fin de l'animation.
+  let landX = postX + offenseDir*0.8, landY = 50;
+  if(isFieldGoal && !cfg.made){
+    if(Math.random() < 0.3){
+      landX = cfg.preSnapSpot + (postX - cfg.preSnapSpot) * 0.82;
+    } else {
+      landY = 50 + (Math.random() < 0.5 ? -1 : 1) * (15 + Math.random()*8);
+    }
+  }
+  if(!isFieldGoal) landX = cfg.newPos;
+
+  const baseMs = isFieldGoal ? 2800 : 1750;
   const totalMs = Math.max(500, Math.round(baseMs * BALANCE.animation.globalSlowdown / (game.animSpeed || 1)));
   let startTs = null;
   const finishKick = () => {
@@ -2585,9 +2613,7 @@ function runKickPlayAnimation(cfg, onComplete){
     field.classList.remove('ball-in-play');
     retainPlayersAfterPlay({
       offenseSide:cfg.offenseSide, visualBallX:cfg.newPos,
-      actors:['offense', 'defense'].flatMap(team => formationDots[team].map(actor => ({
-        team, role:actor.role, element:actor.el, x:actor.formX, y:actor.y
-      })))
+      actors
     });
     setPlayPhase(t('animation.phaseLabels.result'));
     game.playLocked = false;
@@ -2604,17 +2630,31 @@ function runKickPlayAnimation(cfg, onComplete){
     let t = clamp01((ts - startTs) / totalMs);
     if(game.skipAnimRequested) t = 1;
 
-    if(t < kf.kick){
-      ballState.mode = 'held'; ballState.x = cfg.preSnapSpot; ballState.y = 50; ballState.arcOffset = 0;
-    } else {
-      const localT = clamp01((t - kf.kick) / Math.max(0.0001, 1 - kf.kick));
+    actors.forEach(actor => {
+      const position = evalPath(actor.path, t);
+      actor.x = position.x; actor.y = position.y;
+      renderActor(actor);
+    });
+
+    ballState.arcOffset = 0;
+    if(t < kf.snap){
+      ballState.mode = 'held'; ballState.x = cfg.preSnapSpot; ballState.y = 50;
+    } else if(t < kf.receivedSnap){
+      const fraction = (t - kf.snap) / (kf.receivedSnap - kf.snap);
+      ballState.mode = 'snap';
+      ballState.x = lerp(cfg.preSnapSpot, kicker.x, fraction); ballState.y = lerp(50, kicker.y, fraction);
+    } else if(t < kf.kick){
+      ballState.mode = 'carried';
+      ballState.x = kicker.x; ballState.y = kicker.y;
+    } else if(t < kf.land){
+      const fraction = (t - kf.kick) / (kf.land - kf.kick);
+      const kickPosition = evalPath(kicker.path, kf.kick);
       ballState.mode = 'inflight';
-      const curTargetX = (cfg.type === 'fieldGoal' && !cfg.made)
-        ? clamp(cfg.preSnapSpot + (targetX - cfg.preSnapSpot) * 0.85, -10, 110) : targetX;
-      const curTargetY = (cfg.type === 'fieldGoal' && !cfg.made) ? (50 + missDeviation) : 50;
-      ballState.x = lerp(cfg.preSnapSpot, curTargetX, localT);
-      ballState.y = lerp(50, curTargetY, localT);
-      ballState.arcOffset = -(cfg.type === 'fieldGoal' ? 16 : 11) * Math.sin(Math.PI * localT);
+      ballState.x = lerp(kickPosition.x, landX, fraction);
+      ballState.y = lerp(kickPosition.y, landY, fraction);
+      ballState.arcOffset = -(isFieldGoal ? 12 : 11) * Math.sin(Math.PI * fraction);
+    } else {
+      ballState.mode = 'loose'; ballState.x = landX; ballState.y = landY;
     }
     renderBall();
 

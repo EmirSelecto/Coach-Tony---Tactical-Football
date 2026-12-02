@@ -2,7 +2,7 @@
   const celebrationVersion = '?v=match-finish-1';
   const playbookVersion = '?v=mobile-landscape-1';
   const huddleVersion = '?v=post-play-huddle-1';
-  const puntVersion = '?v=trends-manga-1';
+  const puntVersion = '?v=kick-anim-1';
   const flagsVersion = '?v=crowd-flags-3';
   const titleScreenVersion = '?v=trends-manga-1';
   const catalogs = [
