@@ -32,7 +32,7 @@
     .preloader-tip b{color:#facc15;margin-right:.5em;white-space:nowrap}
     @media (prefers-reduced-motion:reduce){#game-preloader,#loader-progress-bar,.preloader-tip{transition:none}}
   </style>
-  <link rel="stylesheet" href="styles/main.css?v=title-screen-3">
+  <link rel="stylesheet" href="styles/main.css?v=manga-controls-1">
 </head>
 <body>
 <div id="game-preloader" role="status" aria-live="polite" aria-label="Chargement du jeu">
@@ -53,7 +53,7 @@
   </div>
   <div class="preloader-tip" id="loader-tip"></div>
 </div>
-<script src="scripts/preloader.js?v=preloader-1"></script>
+<script src="scripts/preloader.js?v=manga-controls-1"></script>
 <div class="title-screen-overlay" id="title-screen-overlay" role="region" aria-labelledby="titleScreenHeading">
   <div class="title-screen-shade" aria-hidden="true"></div>
   <div class="title-embers" aria-hidden="true">
@@ -71,7 +71,7 @@
   </div>
 
   <div class="title-utility-bar">
-    <span class="title-version">v1.0.4 <b>LIVE</b></span>
+    <span class="title-version"><span class="title-version-text">v1.0.4 <b>LIVE</b></span></span>
     <button class="title-icon-button music-toggle" id="titleMusicToggle" type="button" aria-label="Activer la musique" title="Activer la musique" aria-pressed="false">
       <svg aria-hidden="true"><use href="assets/images/ui-icons.svg#music"></use></svg>
     </button>
@@ -246,6 +246,7 @@
     </section>
 
     <section class="overlay-drawer overlay-panel hidden" id="settingsPanel" aria-labelledby="settingsTitle">
+      <div class="settings-frame"><div class="settings-body">
       <div class="drawer-heading">
         <h2 id="settingsTitle" data-text="ui.static.settingsTitle">Réglages</h2>
         <button class="icon-button drawer-close" type="button" aria-label="Fermer les réglages" data-close-panel="settingsPanel">
@@ -263,6 +264,7 @@
       <label class="setting-row"><span data-text="ui.static.sound">Effets sonores</span><input type="checkbox" id="audioEnabledToggle"></label>
       <label class="setting-row"><span data-text="ui.static.volume">Volume</span><input type="range" id="audioVolumeSlider" min="0" max="1" step="0.05"></label>
       <button class="action-btn secondary skip-animation" id="skipAnimBtn" data-text="ui.static.skipAnimation">Passer l'animation</button>
+      </div></div>
     </section>
 
     <section class="overlay-drawer overlay-panel trends-drawer hidden" id="trendsPanel" aria-labelledby="trendsTitle">
@@ -380,6 +382,6 @@
 </div>
 
 
-  <script src="scripts/loader.js?v=preloader-1"></script>
+  <script src="scripts/loader.js?v=manga-controls-1"></script>
 </body>
 </html>

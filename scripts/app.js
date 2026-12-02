@@ -17,6 +17,12 @@ function closeHudPanels(restoreFocus = true){
     (trigger || document.getElementById('playPhaseBar')).focus();
   }
 }
+function syncVolumeFill(){
+  const slider = document.getElementById('audioVolumeSlider');
+  const span = (parseFloat(slider.max) || 1) - (parseFloat(slider.min) || 0);
+  const ratio = ((parseFloat(slider.value) || 0) - (parseFloat(slider.min) || 0)) / span;
+  slider.style.setProperty('--fill', `${Math.round(ratio * 100)}%`);
+}
 function toggleHudPanel(id, button){
   const panel = document.getElementById(id);
   const opening = panel.classList.contains('hidden');
@@ -25,6 +31,7 @@ function toggleHudPanel(id, button){
     panel.classList.remove('hidden');
     button.setAttribute('aria-expanded', 'true');
     activeHudTriggerId = button.id;
+    if(id === 'settingsPanel') syncVolumeFill();
     const closeButton = panel.querySelector('[data-close-panel]');
     if(closeButton) closeButton.focus();
   } else {
@@ -91,6 +98,7 @@ document.getElementById('audioEnabledToggle').addEventListener('change', (e)=>{
 });
 document.getElementById('audioVolumeSlider').addEventListener('input', (e)=>{
   const v = parseFloat(e.target.value);
+  syncVolumeFill();
   AudioManager.setVolume(v);
   Storage.set('audioVolume', v);
 });
