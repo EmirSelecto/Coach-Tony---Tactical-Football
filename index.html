@@ -8,9 +8,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700;1,900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=title-screen-1">
+  <link rel="preload" as="image" href="assets/images/game_logo.jpg" fetchpriority="high">
+  <style>
+    #game-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5vh 4vw 5vh;overflow:hidden;background:#090d16;color:#fff;font-family:'Chakra Petch','Rajdhani',Arial,sans-serif;opacity:1;transition:opacity .4s ease,visibility .4s ease}
+    #game-preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+    #game-preloader::before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(0,240,255,.05) 46px 48px,transparent 48px 120px,rgba(255,0,127,.04) 120px 123px)}
+    #game-preloader::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,rgba(250,204,21,.22) 1.4px,transparent 1.8px) 0 0/14px 14px;-webkit-mask-image:radial-gradient(ellipse at center,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse at center,transparent 45%,#000 100%)}
+    .preloader-brand{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+    .preloader-logo{height:100%;max-height:40vh;max-width:70vw;object-fit:contain;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+    .preloader-logo.is-missing{display:none}
+    .preloader-title{position:absolute;margin:0;text-align:center;font-size:clamp(1.8rem,5vw,3.6rem);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;color:#facc15;text-shadow:3px 3px 0 #00f0ff;z-index:-1}
+    .preloader-title small{display:block;margin-top:8px;font-size:.38em;color:#fff;text-shadow:none;letter-spacing:.12em}
+    .preloader-brand.has-logo .preloader-title{display:none}
+    .preloader-meter{width:min(560px,80vw);margin-bottom:5vh}
+    .preloader-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:12px}
+    #loader-status{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00f0ff}
+    #loader-percent{font-size:2.2rem;font-weight:900;font-style:italic;line-height:1;color:#facc15;text-shadow:2px 2px 0 #090d16}
+    .preloader-track{position:relative;height:28px;width:100%;box-sizing:border-box;background:#1e293b;border:3px solid #090d16;box-shadow:5px 5px 0 #00f0ff;transform:skewX(-16deg)}
+    #loader-progress-bar{position:relative;height:100%;width:0;background:linear-gradient(90deg,#00f0ff,#facc15);transition:width .18s ease-out}
+    .preloader-ball{position:absolute;right:-17px;top:50%;width:34px;height:22px;margin-top:-11px;transform:skewX(16deg);filter:drop-shadow(0 0 6px #facc15)}
+    .preloader-tip{box-sizing:border-box;width:min(760px,90vw);min-height:58px;padding:14px 26px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.95rem;font-weight:700;line-height:1.35;background:rgba(9,13,22,.9);border:2px solid #00f0ff;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:opacity .25s ease}
+    .preloader-tip.is-swapping{opacity:0}
+    .preloader-tip b{color:#facc15;margin-right:.5em;white-space:nowrap}
+    @media (prefers-reduced-motion:reduce){#game-preloader,#loader-progress-bar,.preloader-tip{transition:none}}
+  </style>
+  <link rel="stylesheet" href="styles/main.css?v=title-screen-3">
 </head>
 <body>
+<div id="game-preloader" role="status" aria-live="polite" aria-label="Chargement du jeu">
+  <div class="preloader-brand">
+    <h2 class="preloader-title">ENDZONE BREAKER<small>TACTICAL FOOTBALL</small></h2>
+    <img class="preloader-logo" src="assets/images/game_logo.jpg" alt="" fetchpriority="high" decoding="async" onerror="this.classList.add('is-missing')" onload="this.parentNode.classList.add('has-logo')">
+  </div>
+  <div class="preloader-meter">
+    <div class="preloader-meta">
+      <span id="loader-status">Chargement…</span>
+      <span id="loader-percent">0%</span>
+    </div>
+    <div class="preloader-track">
+      <div id="loader-progress-bar">
+        <svg class="preloader-ball" viewBox="0 0 34 22" aria-hidden="true"><ellipse cx="17" cy="11" rx="16" ry="10" fill="#b45309" stroke="#090d16" stroke-width="2"/><path d="M9 11h16M13 8v6M17 8v6M21 8v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="preloader-tip" id="loader-tip"></div>
+</div>
+<script src="scripts/preloader.js?v=preloader-1"></script>
 <div class="title-screen-overlay" id="title-screen-overlay" role="region" aria-labelledby="titleScreenHeading">
   <div class="title-screen-shade" aria-hidden="true"></div>
   <div class="title-embers" aria-hidden="true">
@@ -337,6 +380,6 @@
 </div>
 
 
-  <script src="scripts/loader.js?v=title-screen-1"></script>
+  <script src="scripts/loader.js?v=preloader-1"></script>
 </body>
 </html>

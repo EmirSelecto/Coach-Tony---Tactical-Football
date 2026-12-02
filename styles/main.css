@@ -685,8 +685,14 @@
     position:fixed;
     inset:0;
     z-index:200;
-    display:grid;
-    place-items:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    height:100vh;
+    width:100vw;
+    padding:4vh 4vw 5vh 4vw;
+    box-sizing:border-box;
     min-width:0;
     overflow:hidden;
     isolation:isolate;
@@ -776,17 +782,22 @@
   .title-icon-button:hover{ color:#fde047; border-color:#fde047; transform:translateY(-2px); }
   .title-icon-button[aria-pressed="true"]{ color:#fde047; border-color:#fde047; }
   .title-logo-wrap{
-    position:absolute;
-    top:8%;
-    left:50%;
-    width:min(650px,68.75vw);
-    transform:translateX(-50%);
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:0;
+    margin-bottom:2vh;
     animation:logoImpactIn .35s cubic-bezier(.2,1.32,.42,1) both;
   }
   .title-game-logo{
     display:block;
-    width:100%;
-    height:auto;
+    width:auto;
+    height:100%;
+    max-height:56vh;
+    max-width:85vw;
+    object-fit:contain;
     opacity:0;
     mix-blend-mode:screen;
     filter:drop-shadow(0 0 8px rgba(0,240,255,.62)) drop-shadow(0 0 20px rgba(255,0,127,.34));
@@ -795,20 +806,18 @@
   }
   .title-game-logo.is-ready{ opacity:1; }
   @keyframes logoImpactIn{
-    from{ opacity:0; transform:translateX(-50%) scale(1.18); }
-    to{ opacity:1; transform:translateX(-50%) scale(1); }
+    from{ opacity:0; transform:scale(1.18); }
+    to{ opacity:1; transform:scale(1); }
   }
   @keyframes overdriveGlow{
     0%,100%{ filter:drop-shadow(0 0 7px rgba(0,240,255,.72)) drop-shadow(0 0 18px rgba(0,240,255,.24)); }
     50%{ filter:drop-shadow(0 0 8px rgba(255,0,127,.78)) drop-shadow(0 0 24px rgba(255,0,127,.38)); }
   }
   .title-menu{
-    position:absolute;
+    position:relative;
     z-index:2;
-    left:50%;
-    bottom:8%;
+    flex:none;
     width:min(920px,94vw);
-    transform:translateX(-50%);
     text-align:center;
   }
   .title-main-actions{
@@ -936,14 +945,11 @@
   .title-credits b{ color:#ff4ca0; }
   .title-about-frame .action-btn{ display:block; margin:16px auto 0; }
   @media (max-height:650px) and (orientation:landscape){
-    .title-logo-wrap{ top:4%; width:min(525px,53.75vw); }
-    .title-menu{ bottom:5%; }
     .title-enter-hint{ margin-top:14px; }
     .title-action-play{ padding:15px 38px; }
     .title-action:not(.title-action-play){ padding:12px 28px; }
   }
   @media (max-height:450px) and (orientation:landscape){
-    .title-logo-wrap{ top:1%; width:min(438px,47.5vw); }
     .title-main-actions{ gap:16px; }
     .title-action-play{ padding:12px 30px; font-size:1.2rem; }
     .title-action:not(.title-action-play){ padding:10px 24px; font-size:.95rem; }

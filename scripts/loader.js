@@ -44,6 +44,8 @@
       return [name, catalog];
     }));
 
+    const preloader = window.GamePreloader;
+    preloader?.tick('LECTURE DES DONNÉES DU JEU...');
     window.GAME_TEXTS = Object.fromEntries(loadedCatalogs);
     if(!Array.isArray(window.GAME_TEXTS.teams.names) ||
        window.GAME_TEXTS.teams.names.some(name => typeof name !== 'string' || !name.trim())){
@@ -91,6 +93,8 @@
         }
       }
       if(src === 'scripts/animation/crowdFlags.js') await window.CrowdFlags.ready;
+      preloader?.tick(src === 'scripts/teamsConfig.js' ? 'PRÉPARATION DES 40 ÉQUIPES...' :
+        src === 'scripts/app.js' ? 'LANCEMENT DU MATCH...' : 'INITIALISATION DU MOTEUR DE JEU...');
     }
   } catch(error){
     console.error('Échec du chargement des textes ou des scripts du jeu.', error);
@@ -99,5 +103,6 @@
     notice.style.cssText = 'position:fixed;z-index:10000;inset:1rem 1rem auto;padding:1rem;background:#5b1717;color:#fff;border:1px solid #ff8b8b;border-radius:8px;font:600 1rem sans-serif;';
     notice.textContent = `Impossible de démarrer le jeu : ${error.message} Vérifiez les fichiers du dossier json et ouvrez index.html depuis un serveur HTTP local.`;
     document.body.prepend(notice);
+    window.GamePreloader?.finish();
   }
 })();
