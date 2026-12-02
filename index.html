@@ -32,7 +32,7 @@
     .preloader-tip b{color:#facc15;margin-right:.5em;white-space:nowrap}
     @media (prefers-reduced-motion:reduce){#game-preloader,#loader-progress-bar,.preloader-tip{transition:none}}
   </style>
-  <link rel="stylesheet" href="styles/main.css?v=manga-controls-1">
+  <link rel="stylesheet" href="styles/main.css?v=trends-manga-1">
 </head>
 <body>
 <div id="game-preloader" role="status" aria-live="polite" aria-label="Chargement du jeu">
@@ -53,7 +53,7 @@
   </div>
   <div class="preloader-tip" id="loader-tip"></div>
 </div>
-<script src="scripts/preloader.js?v=manga-controls-1"></script>
+<script src="scripts/preloader.js?v=manga-icons-1"></script>
 <div class="title-screen-overlay" id="title-screen-overlay" role="region" aria-labelledby="titleScreenHeading">
   <div class="title-screen-shade" aria-hidden="true"></div>
   <div class="title-embers" aria-hidden="true">
@@ -73,10 +73,10 @@
   <div class="title-utility-bar">
     <span class="title-version"><span class="title-version-text">v1.0.4 <b>LIVE</b></span></span>
     <button class="title-icon-button music-toggle" id="titleMusicToggle" type="button" aria-label="Activer la musique" title="Activer la musique" aria-pressed="false">
-      <svg aria-hidden="true"><use href="assets/images/ui-icons.svg#music"></use></svg>
+      <svg class="manga-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5L20 3.5V15.5" stroke="#090d16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17.5V5.5L20 3.5V15.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 7.5L20 5.5" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="6.5" cy="18" rx="3.8" ry="2.8" transform="rotate(-15 6.5 18)" fill="#ffffff" stroke="#090d16" stroke-width="2"/><ellipse cx="17.5" cy="16" rx="3.8" ry="2.8" transform="rotate(-15 17.5 16)" fill="#ffffff" stroke="#090d16" stroke-width="2"/><path class="mute-slash" d="M3 3L21 21" stroke="#090d16" stroke-width="5" stroke-linecap="round"/><path class="mute-slash" d="M3 3L21 21" stroke="#ff007f" stroke-width="2.6" stroke-linecap="round"/></svg>
     </button>
     <button class="title-icon-button" id="titleSettingsToggle" type="button" aria-label="Paramètres" title="Paramètres" aria-expanded="false" aria-controls="settingsPanel">
-      <svg aria-hidden="true"><use href="assets/images/ui-icons.svg#settings"></use></svg>
+      <svg class="manga-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.2 2H13.8L14.5 4.8L16.8 5.8L19.4 4.4L21.6 6.6L20.2 9.2L21.2 11.5L24 12.2V15.8L21.2 16.5L20.2 18.8L21.6 21.4L19.4 23.6L16.8 22.2L14.5 23.2L13.8 26H10.2L9.5 23.2L7.2 22.2L4.6 23.6L2.4 21.4L3.8 18.8L2.8 16.5L0 15.8V12.2L2.8 11.5L3.8 9.2L2.4 6.6L4.6 4.4L7.2 5.8L9.5 4.8L10.2 2Z" transform="scale(0.85) translate(2, 0)" fill="#ffffff" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.5" fill="#090d16"/><circle cx="11" cy="11" r="1.2" fill="#fde047"/></svg>
     </button>
   </div>
 
@@ -192,13 +192,13 @@
 
     <div class="hud-tools" aria-label="Commandes du match">
       <button class="icon-button" id="settingsToggle" type="button" aria-label="Réglages" title="Réglages" aria-expanded="false" aria-controls="settingsPanel">
-        <svg aria-hidden="true"><use href="assets/images/ui-icons.svg#settings"></use></svg>
+        <svg class="manga-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.2 2H13.8L14.5 4.8L16.8 5.8L19.4 4.4L21.6 6.6L20.2 9.2L21.2 11.5L24 12.2V15.8L21.2 16.5L20.2 18.8L21.6 21.4L19.4 23.6L16.8 22.2L14.5 23.2L13.8 26H10.2L9.5 23.2L7.2 22.2L4.6 23.6L2.4 21.4L3.8 18.8L2.8 16.5L0 15.8V12.2L2.8 11.5L3.8 9.2L2.4 6.6L4.6 4.4L7.2 5.8L9.5 4.8L10.2 2Z" transform="scale(0.85) translate(2, 0)" fill="#ffffff" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.5" fill="#090d16"/><circle cx="11" cy="11" r="1.2" fill="#fde047"/></svg>
       </button>
       <button class="icon-button" id="restartToggle" type="button" aria-label="Nouveau match" title="Nouveau match">
-        <svg aria-hidden="true"><use href="assets/images/ui-icons.svg#restart"></use></svg>
+        <svg class="manga-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11V7L10 3H18L15 6H10.5L7 8.5V11H9.5L5.5 15.5L1.5 11H4Z" fill="#fde047" stroke="#090d16" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 13V17L14 21H6L9 18H13.5L17 15.5V13H14.5L18.5 8.5L22.5 13H20Z" fill="#ffffff" stroke="#090d16" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
       <button class="icon-button music-toggle" id="musicToggle" type="button" aria-label="Activer la musique" title="Activer la musique" aria-pressed="false">
-        <svg aria-hidden="true"><use href="assets/images/ui-icons.svg#music"></use></svg>
+        <svg class="manga-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5L20 3.5V15.5" stroke="#090d16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17.5V5.5L20 3.5V15.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 7.5L20 5.5" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="6.5" cy="18" rx="3.8" ry="2.8" transform="rotate(-15 6.5 18)" fill="#ffffff" stroke="#090d16" stroke-width="2"/><ellipse cx="17.5" cy="16" rx="3.8" ry="2.8" transform="rotate(-15 17.5 16)" fill="#ffffff" stroke="#090d16" stroke-width="2"/><path class="mute-slash" d="M3 3L21 21" stroke="#090d16" stroke-width="5" stroke-linecap="round"/><path class="mute-slash" d="M3 3L21 21" stroke="#ff007f" stroke-width="2.6" stroke-linecap="round"/></svg>
       </button>
       <span id="saveStatus" class="save-status" role="status"></span>
     </div>
@@ -268,22 +268,37 @@
     </section>
 
     <section class="overlay-drawer overlay-panel trends-drawer hidden" id="trendsPanel" aria-labelledby="trendsTitle">
+     <div class="trends-frame"><div class="trends-body">
       <div class="drawer-heading">
         <h2 id="trendsTitle" data-text="ui.static.tendenciesTitle">Tendances tactiques</h2>
         <button class="icon-button drawer-close" type="button" aria-label="Fermer les tendances" data-close-panel="trendsPanel">
           <svg aria-hidden="true"><use href="assets/images/ui-icons.svg#close"></use></svg>
         </button>
       </div>
-      <div class="stat-line"><span class="k" data-text="ui.static.playerOffenseTendency">Votre attaque (tout le match)</span><span class="v" id="tendRunPass">—</span></div>
-      <div class="stat-line"><span class="k" data-text="ui.static.aiOffenseTendency">Attaque IA (tout le match)</span><span class="v" id="tendAIRunPass">—</span></div>
-      <div class="meter"><div id="tendMeter" style="width:50%;"></div></div>
-      <div class="stat-line"><span class="k" data-text="ui.static.predictabilityScore">Score de prévisibilité</span><span class="v" id="tendScore">0 / 100</span></div>
-      <div class="stat-line"><span class="k" data-text="ui.static.opponentRead">Lecture récente de l'adversaire</span><span class="v" id="tendRead">—</span></div>
+      <div class="tend-block">
+        <div class="stat-line"><span class="k" data-text="ui.static.playerOffenseTendency">Votre attaque (tout le match)</span></div>
+        <div class="tend-bar" id="tendPlayerBar"><span class="seg run" id="tendPlayerRun"></span><span class="seg pass" id="tendPlayerPass"></span></div>
+        <div class="tend-caption v" id="tendRunPass">—</div>
+      </div>
+      <div class="tend-block">
+        <div class="stat-line"><span class="k" data-text="ui.static.aiOffenseTendency">Attaque IA (tout le match)</span></div>
+        <div class="tend-bar" id="tendAIBar"><span class="seg run" id="tendAIRun"></span><span class="seg pass" id="tendAIPass"></span></div>
+        <div class="tend-caption v" id="tendAIRunPass">—</div>
+      </div>
+      <div class="tend-status" id="tendStatus" data-level="safe">
+        <div class="tend-status-main">
+          <div><span class="k" data-text="ui.static.predictabilityScore">Score de prévisibilité</span><b class="v tend-score" id="tendScore">0 / 100</b></div>
+          <div><span class="k" data-text="ui.static.opponentRead">Lecture récente de l'adversaire</span><b class="v tend-read" id="tendRead">—</b></div>
+        </div>
+        <div class="meter"><div id="tendMeter" style="width:50%;"></div></div>
+      </div>
       <div class="tendency-explain" id="tendExplain"></div>
       <div class="play-group">
         <div class="label" id="historyLabel" data-text="ui.static.playHistory" data-text-values='{"team":"Comètes"}'>8 derniers appels offensifs ({team})</div>
         <div class="history-row" id="historyChips"></div>
       </div>
+      <button class="debug-drawer-toggle" id="debugDrawerToggle" type="button" aria-expanded="false" aria-controls="debug-drawer">⚙ DEBUG &amp; TESTS (MASQUÉ)</button>
+      <div class="debug-drawer" id="debug-drawer" hidden>
       <div class="drawer-actions">
         <label class="switch"><input type="checkbox" id="debugToggle"> <span data-text="ui.static.debugDetails">Mode debug (détails IA)</span></label>
         <label class="switch"><input type="checkbox" id="animDebugToggle"> <span data-text="ui.static.debugAnimation">Mode debug (animation)</span></label>
@@ -294,6 +309,8 @@
       <details class="debug" id="debugPanel"><summary data-text="ui.static.calculationDetails">Détails du dernier calcul IA</summary><pre class="debuglog" id="debugLog">—</pre></details>
       <details class="debug"><summary data-text="ui.static.matchJournal">Journal de match (coin toss, kickoffs, mi-temps)</summary><pre class="debuglog" id="matchLogEl">—</pre></details>
       <details class="debug"><summary data-text="ui.static.testJournal">Journal des tests d'équilibrage</summary><pre class="debuglog" id="testLog" data-text="ui.static.testJournalHint">Cliquez sur « Lancer les tests d'équilibrage » pour vérifier le système.</pre></details>
+      </div>
+     </div></div>
     </section>
   </main>
 </div>
@@ -382,6 +399,6 @@
 </div>
 
 
-  <script src="scripts/loader.js?v=manga-controls-1"></script>
+  <script src="scripts/loader.js?v=trends-manga-1"></script>
 </body>
 </html>

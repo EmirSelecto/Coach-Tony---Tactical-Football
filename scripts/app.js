@@ -73,6 +73,14 @@ window.addEventListener('pagehide', () => {
 setInterval(() => { if(game && game.phase === 'playing' && !game.playLocked && !game.gameOver) SaveManager.snapshot(); }, 5000);
 document.getElementById('finalReset').onclick = ()=>{ document.getElementById('finalOverlay').classList.add('hidden'); SaveManager.clear(); newGame(); };
 document.getElementById('runTestsBtn').onclick = ()=>{ document.getElementById('testLog').textContent = runBalanceTests(); };
+document.getElementById('debugDrawerToggle').addEventListener('click', event => {
+  const button = event.currentTarget;
+  const drawer = document.getElementById('debug-drawer');
+  const open = drawer.hidden;
+  drawer.hidden = !open;
+  button.setAttribute('aria-expanded', String(open));
+  button.textContent = `⚙ DEBUG & TESTS (${open ? 'OUVERT' : 'MASQUÉ'})`;
+});
 document.getElementById('debugToggle').addEventListener('change', (e)=>{
   document.getElementById('debugPanel').open = e.target.checked;
 });

@@ -79,8 +79,21 @@ function renderTendencies(){
   const predictability = calculatePredictability(game.offensivePlayHistoryPlayer, context);
   document.getElementById('tendRunPass').textContent = formatOffensivePlayTendency(totals.player);
   document.getElementById('tendAIRunPass').textContent = formatOffensivePlayTendency(totals.ai);
+  [['Player', totals.player], ['AI', totals.ai]].forEach(([key, side]) => {
+    const total = side.run + side.pass;
+    const runPct = total ? Math.round(side.run / total * 100) : 0;
+    const passPct = total ? 100 - runPct : 0;
+    const runSeg = document.getElementById(`tend${key}Run`);
+    const passSeg = document.getElementById(`tend${key}Pass`);
+    runSeg.style.width = runPct + '%';
+    passSeg.style.width = passPct + '%';
+    runSeg.textContent = runPct >= 14 ? `${runPct}%` : '';
+    passSeg.textContent = passPct >= 14 ? `${passPct}%` : '';
+  });
   document.getElementById('tendMeter').style.width = predictability.predictabilityScore + '%';
   document.getElementById('tendScore').textContent = `${predictability.predictabilityScore} / 100`;
+  const score = predictability.predictabilityScore;
+  document.getElementById('tendStatus').dataset.level = score > 70 ? 'danger' : score > 50 ? 'warn' : score > 25 ? 'mild' : 'safe';
 
   let readTxt = t('ui.status.unpredictable');
   if(predictability.predictabilityScore > 85) readTxt = t('ui.status.extremelyPredictable');
