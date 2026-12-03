@@ -2139,7 +2139,8 @@
   }
   .hud-tools .icon-button:focus-visible{ outline:0; box-shadow:inset 0 0 0 3px #facc15; }
   .scoreboard{
-    --score-logo-size:clamp(24px,12cqw,84px);
+    --score-logo-size:clamp(28px,18cqw,120px);
+    --score-team-font-size:clamp(0.68rem,3.3cqw,1.3rem);
     top:2.2%;
     left:50%;
     width:min(50%,700px);
@@ -2266,7 +2267,7 @@
     align-self:stretch;
     max-height:100%;
     color:#fff;
-    font:italic 800 clamp(0.52rem,2cqw,1rem)/1.05 'Chakra Petch',sans-serif;
+    font:italic 800 var(--score-team-font-size)/1.05 'Chakra Petch',sans-serif;
     white-space:normal;
     overflow-wrap:anywhere;
     overflow:hidden;
@@ -2275,7 +2276,6 @@
   }
   .team-city,.team-mascot{ display:block; }
   .team-score.ai .team-city,.team-score.ai .team-mascot{ white-space:nowrap; }
-  .team-score.ai .team-content .name{ font-size:clamp(0.48rem,1.55cqw,0.82rem); }
   .team-city{ font-size:0.72em; }
   .team-mascot{ font-size:1.12em; }
   .score-tile{

@@ -2,16 +2,19 @@
    RÉACTIONS DE COMMENTATEUR — déclenchées sur les actions marquantes
    ========================================================================= */
 const COMMENTARY = TEXTS.commentary;
-function pickCommentary(category){
+function pickCommentary(category, values = {}){
   const pool = COMMENTARY[category];
   if(!pool || pool.length === 0) return '';
-  return pool[randInt(0, pool.length-1)];
+  const template = pool[randInt(0, pool.length-1)];
+  return template.replace(/\{(\w+)\}/g, (match, key) =>
+    Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match);
 }
 function commentaryForPlay({outcome, yards}){
-  if(outcome === 'interception') return pickCommentary('interception');
-  if(outcome === 'fumble') return pickCommentary('fumble');
-  if(outcome === 'sack' && yards <= -5) return pickCommentary('bigLoss');
-  if(yards >= 20) return pickCommentary('bigGain');
+  const values = {yards};
+  if(outcome === 'interception') return pickCommentary('interception', values);
+  if(outcome === 'fumble') return pickCommentary('fumble', values);
+  if(outcome === 'sack' && yards <= -5) return pickCommentary('bigLoss', values);
+  if(yards >= 20) return pickCommentary('bigGain', values);
   return '';
 }
 

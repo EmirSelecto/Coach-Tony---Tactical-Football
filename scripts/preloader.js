@@ -27,7 +27,7 @@
     'Gardez vos temps morts pour la fin de mi-temps : arrêter le chrono vaut un drive entier.',
     'Face à un blitz, une passe rapide ou un screen neutralise la pression sur votre quarterback.',
     'Sur 4e & 1 en territoire adverse, une course sur l\u2019axe est souvent plus rentable qu\u2019un field goal.',
-    'Alternez course et passe : une défense qui anticipe votre jeu est une défense facile à battre.'
+    'Alternez course et passe : une défense qui anticipe votre jeu est une défense difficile à battre.'
   ];
 
   let done = 0;

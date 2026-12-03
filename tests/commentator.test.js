@@ -4,6 +4,24 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
+test('play commentary replaces yard and team placeholders', () => {
+  const commentary = {
+    bigGain:['{yards} yards ! Mais quelle action de folie !'],
+    touchdown:['TOUCHDOWN {team} !']
+  };
+  const context = vm.createContext({
+    TEXTS:{commentary},
+    randInt:() => 0
+  });
+  const source = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'game', 'runtime.js'), 'utf8');
+  vm.runInContext(source.slice(0, source.indexOf('function score(')), context);
+
+  assert.equal(context.commentaryForPlay({outcome:'gain', yards:47}),
+    '47 yards ! Mais quelle action de folie !');
+  assert.equal(context.pickCommentary('touchdown', {team:'Comètes'}),
+    'TOUCHDOWN Comètes !');
+});
+
 test('new results reset the scroll position and preserve commentary visibility', () => {
   const classes = () => {
     const values = new Set();

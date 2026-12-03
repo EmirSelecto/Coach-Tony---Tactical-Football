@@ -2924,7 +2924,7 @@ function applyPlayOutcome(offPlay, defPlay, result, isPlayerOffense, predictabil
     if(adv.type === 'touchdown'){
       headline = outcomeText('touchdownHeadline', {team:teamNameOf(offenseSide)});
       explain = outcomeText('touchdownExplain', {play:playName, direction:dirTxt, yards:result.yards});
-      commentary = pickCommentary('touchdown');
+      commentary = pickCommentary('touchdown', {team:teamNameOf(offenseSide)});
       driveEndReason = 'touchdown';
     } else if(adv.type === 'safety'){
       headline = outcomeText('safetyHeadline');
@@ -3217,7 +3217,7 @@ function executePunt(punt){
       punt.touchback
         ? t('game.results.puntTouchbackExplain', {yards:punt.puntYards, team:teamLabel(receiving)})
         : t('game.results.puntReturnExplain', {yards:punt.puntYards, returnYards:punt.returnYards, team:teamLabel(receiving)}),
-      punt.touchdown ? pickCommentary('touchdown') : '');
+      punt.touchdown ? pickCommentary('touchdown', {team:teamNameOf(receiving)}) : '');
     syncFieldVisualsNow();
     handleClockEvents(clockEvents);
     showDriveSummaryPanel(game.lastFinishedDrive, 'punt');
