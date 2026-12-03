@@ -2140,7 +2140,7 @@
   .hud-tools .icon-button:focus-visible{ outline:0; box-shadow:inset 0 0 0 3px #facc15; }
   .scoreboard{
     --score-logo-size:clamp(28px,18cqw,120px);
-    --score-team-font-size:clamp(0.68rem,3.3cqw,1.3rem);
+    --score-team-font-size:clamp(0.58rem,2.1cqw,0.95rem);
     top:2.2%;
     left:50%;
     width:min(50%,700px);
@@ -2236,7 +2236,7 @@
     height:100%;
     min-width:0;
     padding-right:6px;
-    grid-template-columns:min(45%,calc(var(--score-logo-size) * 0.72)) minmax(0,1fr);
+    grid-template-columns:min(32%,calc(var(--score-logo-size) * 0.55)) minmax(0,1fr);
     grid-template-areas:"logo ." "logo name" "logo timeouts" "logo .";
     grid-template-rows:minmax(0,1fr) minmax(0,auto) auto minmax(0,1fr);
     align-items:center;
@@ -2244,7 +2244,7 @@
     transform:none;
   }
   .team-score.ai .team-content{
-    grid-template-columns:minmax(0,1fr) min(45%,calc(var(--score-logo-size) * 0.72));
+    grid-template-columns:minmax(0,1fr) min(32%,calc(var(--score-logo-size) * 0.55));
     grid-template-areas:". logo" "name logo" "timeouts logo" ". logo";
     padding-right:0;
     padding-left:6px;
@@ -2267,17 +2267,17 @@
     align-self:stretch;
     max-height:100%;
     color:#fff;
-    font:italic 800 var(--score-team-font-size)/1.05 'Chakra Petch',sans-serif;
-    white-space:normal;
-    overflow-wrap:anywhere;
+    font:italic 800 calc(var(--score-team-font-size) * var(--score-name-scale,1))/1.05 'Chakra Petch',sans-serif;
+    white-space:nowrap;
+    overflow-wrap:normal;
     overflow:hidden;
     text-overflow:clip;
     text-shadow:2px 2px 0 #090d16,-1px -1px 0 #090d16,1px -1px 0 #090d16,-1px 1px 0 #090d16;
   }
   .team-city,.team-mascot{ display:block; }
-  .team-score.ai .team-city,.team-score.ai .team-mascot{ white-space:nowrap; }
+  .team-score .team-city,.team-score .team-mascot{ white-space:nowrap; }
   .team-city{ font-size:0.72em; }
-  .team-mascot{ font-size:1.12em; }
+  .team-mascot{ font-size:1em; }
   .score-tile{
     --team-panel:var(--player-accent);
     --panel-border:#facc15;

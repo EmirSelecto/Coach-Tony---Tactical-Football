@@ -834,6 +834,9 @@ function applyTeamNamesToUI(teams){
     const parts = splitTeamName(name);
     element.querySelector('.team-city').textContent = parts.city;
     element.querySelector('.team-mascot').textContent = parts.mascot;
+    const longestLine = Math.max(parts.city.length, parts.mascot.length);
+    const fitScale = longestLine > 14 ? 0.75 : longestLine > 11 ? 0.9 : 1;
+    element.style.setProperty('--score-name-scale', fitScale);
   });
   scoreNamePlayer.title = t('ui.static.playerTeam', {team:teams.player.name});
   scoreNameAI.title = t('ui.static.aiTeam', {team:teams.ai.name});
